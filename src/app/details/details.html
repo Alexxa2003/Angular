@@ -1,0 +1,46 @@
+<div class="details-container">
+  <div class="top-bar">
+    <a class="back-link" [routerLink]="'/'">&laquo; Back</a>
+  </div>
+
+  @if (person) {
+    <div class="person">
+      <div class="hero-header">
+        <div class="cover-art" aria-hidden="true">
+          {{ initials }}
+        </div>
+        <div class="hero-meta">
+          <span class="badge">PROFIL WYKONAWCY · ID #{{ personId }}</span>
+          <h2>{{ person.firstName }} {{ person.lastName }}</h2>
+          <p class="subtitle">Wiek: {{ person.age }} lat</p>
+        </div>
+      </div>
+
+      <dl class="info">
+        <dt>ID</dt>
+        <dd>{{ personId }}</dd>
+
+        <dt>Age:</dt>
+        <dd>{{ person.age }}</dd>
+      </dl>
+
+      @if (person.address) {
+        @let addr = person.address;
+        <dl class="address">
+          <dt>City:</dt>
+          <dd>{{ addr.city }}</dd>
+
+          <dt>Street</dt>
+          <dd>{{ addr.street }}</dd>
+
+          <dt>Postcode</dt>
+          <dd>{{ addr.postCode }}</dd>
+        </dl>
+      }
+    </div>
+  } @else {
+    <div class="alert">
+      Person not found!
+    </div>
+  }
+</div>

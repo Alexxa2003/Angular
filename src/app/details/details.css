@@ -1,0 +1,133 @@
+.details-container {
+  max-width: 720px;
+  margin: 0 auto;
+  color: #f6eef4;
+}
+
+.top-bar {
+  margin-bottom: 1rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background-color: #4f1c44;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.back-link:hover {
+  background-color: #69265b;
+  transform: translateX(-2px);
+}
+
+.person {
+  background: linear-gradient(160deg, #4f1c44 0%, #2a1126 58%, #180c16 100%);
+  border: 1px solid rgba(186, 170, 180, 0.25);
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 14px 32px rgba(24, 12, 22, 0.28);
+}
+
+.hero-header {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  padding-bottom: 1.4rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(186, 170, 180, 0.2);
+}
+
+.cover-art {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #baaab4 0%, #7d3c70 55%, #371230 100%);
+  color: #180c16;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.hero-meta .badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #baaab4;
+  margin-bottom: 0.3rem;
+}
+
+.hero-meta h2 {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.hero-meta .subtitle {
+  margin: 0.4rem 0 0;
+  color: #baaab4;
+  font-size: 0.95rem;
+}
+
+.info,
+.address {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  margin: 0;
+}
+
+.address {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(186, 170, 180, 0.14);
+}
+
+dt,
+dd {
+  margin: 0;
+  padding: 0.55rem 0.65rem;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+dt {
+  color: #baaab4;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+dd {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.info dt:hover,
+.info dt:hover + dd,
+.address dt:hover,
+.address dt:hover + dd {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.alert {
+  background-color: #4f1c44;
+  color: #ffffff;
+  border-left: 4px solid #baaab4;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+}
