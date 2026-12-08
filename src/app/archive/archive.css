@@ -1,0 +1,86 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  margin: 0;
+  text-align: left;
+  color: #241320;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #4f1c44;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid rgba(79, 28, 68, 0.2);
+}
+
+.archive-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.archive-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0.9rem;
+  background-color: #faf6fb;
+  border: 1px solid rgba(79, 28, 68, 0.2);
+  border-left: 4px solid #7c4d73;
+  border-radius: 8px;
+}
+
+.archive-main {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.task-title {
+  font-size: 0.96rem;
+  color: #241320;
+}
+
+.task-deadline {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #4f1c44;
+  background-color: #efe4f2;
+  border: 1px solid rgba(79, 28, 68, 0.22);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.delete-btn {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #4f1c44;
+  background-color: #ffffff;
+  border: 1px solid #4f1c44;
+  border-radius: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.delete-btn:hover {
+  background-color: #4f1c44;
+  color: #ffffff;
+}
+
+.empty-state {
+  margin: 0;
+  color: #6e586a;
+  font-style: italic;
+}
