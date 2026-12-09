@@ -1,4 +1,25 @@
 {
-  "todos": [],
+  "todos": [
+    {
+      "id": "1",
+      "title": "Hello World",
+      "deadline": "1900-01-01",
+      "completed": false,
+      "archived": true
+    },
+    {
+      "id": "2",
+      "title": "Hello Again World",
+      "deadline": "2000-01-01",
+      "completed": true,
+      "archived": false
+    },
+    {
+      "title": "test",
+      "completed": false,
+      "archived": false,
+      "id": "1RqsA_i863w"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

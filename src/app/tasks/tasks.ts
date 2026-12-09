@@ -4,12 +4,19 @@ import { FormsModule } from '@angular/forms';
 import { forkJoin, Observable } from 'rxjs';
 import { Task } from '../task';
 import { Tasks as TasksService } from '../tasks';
-
+import {MatButton} from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { provideNativeDateAdapter } from '@angular/material/core';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-tasks',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, MatButton, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatDatepickerModule, MatCardModule],
+  providers: [provideNativeDateAdapter()],
   templateUrl: './tasks.html',
   styleUrl: './tasks.css',
 })
@@ -40,9 +47,18 @@ export class Tasks implements OnInit {
       return;
     }
 
+    let formattedDeadline: string | undefined = undefined;
+    if (this.newTask.deadline) {
+      const date = new Date(this.newTask.deadline);
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      formattedDeadline = `${year}-${month}-${day}`;
+    }
+
     const taskToCreate: Task = {
       title: this.newTask.title.trim(),
-      deadline: this.newTask.deadline || undefined,
+      deadline: formattedDeadline,
       completed: false,
       archived: false,
     };
@@ -70,6 +86,14 @@ export class Tasks implements OnInit {
         this.ngOnInit();
       },
     });
+  }
+
+  public canAddTask(): boolean {
+    return Boolean(this.newTask.title && this.newTask.title.trim().length > 0);
+  }
+
+  public canArchiveCompleted(): boolean {
+    return this.tasks.some((task) => Boolean(task.completed));
   }
 
   public archiveCompleted(): void {

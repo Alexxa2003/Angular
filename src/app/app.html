@@ -1,15 +1,35 @@
-<header>
-  <h1>Backend-Based Task Manager</h1>
-  <nav>
-    <a routerLink="/tasks">Zadania</a>
-    <a routerLink="/archive">Archiwum</a>
-  </nav>
-</header>
+<mat-toolbar class="app-toolbar">
+  <span class="app-title">Backend-Based Task Manager</span>
 
-<main class="router-outlet">
-  <router-outlet></router-outlet>
+  <span class="spacer"></span>
+
+  <nav class="nav-links" aria-label="Nawigacja główna">
+    <a
+      matButton="tonal"
+      routerLink="/tasks"
+      routerLinkActive="active-nav"
+      #rlaTasks="routerLinkActive"
+    >
+      @if (rlaTasks.isActive) {
+        <span class="check-mark">✓</span>
+      }
+      <span>Zadania</span>
+    </a>
+
+    <a
+      matButton="outlined"
+      routerLink="/archive"
+      routerLinkActive="active-nav"
+    >
+      Archiwum
+    </a>
+  </nav>
+</mat-toolbar>
+
+<main class="main-shell">
+  <router-outlet />
 </main>
 
-<footer>
+<footer class="app-footer">
   Aleksandra Czereszkiewicz (55778)
 </footer>

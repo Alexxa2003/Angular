@@ -1,161 +1,110 @@
 :host {
   display: block;
-  width: 100%;
-  max-width: 720px;
-  margin: 0;
-  text-align: left;
-  color: #241320;
+  width: 46vw;
+  min-width: 460px;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: auto;
 }
 
-h2 {
-  margin: 0 0 1rem;
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #4f1c44;
-  padding-bottom: 0.45rem;
-  border-bottom: 2px solid rgba(79, 28, 68, 0.2);
-}
-
-
-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  align-items: center;
-  padding: 0.85rem 1rem;
-  margin-bottom: 1.25rem;
-  background-color: #f7f2f8;
-  border: 1px solid rgba(79, 28, 68, 0.22);
-  border-radius: 10px;
-}
-
-form input[type="text"] {
-  flex: 1 1 210px;
-  padding: 0.5rem 0.7rem;
-  font-size: 0.94rem;
-  color: #241320;
-  background-color: #ffffff;
-  border: 1px solid rgba(79, 28, 68, 0.35);
-  border-radius: 7px;
-  outline: none;
-}
-
-form input[type="date"] {
-  padding: 0.5rem 0.65rem;
-  font-size: 0.92rem;
-  color: #241320;
-  background-color: #ffffff;
-  border: 1px solid rgba(79, 28, 68, 0.35);
-  border-radius: 7px;
-  outline: none;
-}
-
-form input[type="text"]:focus,
-form input[type="date"]:focus {
-  border-color: #4f1c44;
-  box-shadow: 0 0 0 3px rgba(79, 28, 68, 0.16);
-}
-
-form button[type="submit"] {
-  padding: 0.52rem 1.05rem;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: #ffffff;
-  background-color: #4f1c44;
-  border: 1px solid #4f1c44;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease;
-}
-
-form button[type="submit"]:hover {
-  background-color: #6b275d;
-  border-color: #6b275d;
-}
-
-
-ul {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1.25rem;
+.tasks-view {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1.25rem;
+  width: 100%;
 }
 
-li {
+.add-bar {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.add-bar mat-form-field {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.add-bar button {
+  align-self: center;
+  flex-shrink: 0;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.task-row {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.65rem 0.9rem;
-  background-color: #ffffff;
-  border: 1px solid rgba(79, 28, 68, 0.18);
-  border-left: 4px solid #4f1c44;
-  border-radius: 8px;
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(79, 28, 68, 0.25);
+  border-radius: 4px;
 }
 
-li:hover {
-  background-color: #faf6fb;
-  border-color: rgba(79, 28, 68, 0.35);
-}
-
-li label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  cursor: pointer;
-}
-
-li input[type="checkbox"] {
-  width: 1rem;
-  height: 1rem;
-  accent-color: #4f1c44;
-  cursor: pointer;
-}
-
-.task-title {
-  font-size: 0.95rem;
-  color: #241320;
-}
-
-.task-deadline {
-  font-size: 0.85rem;
-  color: #6e586a;
-}
-
-
-li.completed {
-  background-color: #f1eaf2;
-  border-left-color: #9d8599;
-}
-
-li.completed .task-title,
-li.completed .task-deadline {
+.task-row.is-completed .task-name,
+.task-row.is-completed .deadline-pill {
   text-decoration: line-through;
-  color: #7c6778;
-  opacity: 0.78;
+  opacity: 0.6;
 }
 
-button[type="button"] {
-  padding: 0.52rem 1rem;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: #4f1c44;
-  background-color: #f7f2f8;
-  border: 1px solid #4f1c44;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease;
+.task-main {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
-button[type="button"]:hover {
-  background-color: #4f1c44;
-  color: #ffffff;
+.task-name {
+  word-break: break-word;
 }
 
-p {
-  margin: 0 0 1.25rem;
-  color: #6e586a;
-  font-style: italic;
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.deadline-pill {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.bottom-actions {
+  display: flex;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.task-item mat-card {
+  width: 100%;
+}
+
+.task-item mat-card.completed mat-card-title,
+.task-item mat-card.completed mat-card-subtitle {
+  text-decoration: line-through;
+  opacity: 0.55;
 }

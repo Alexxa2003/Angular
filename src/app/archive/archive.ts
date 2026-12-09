@@ -1,12 +1,24 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Task } from '../task';
 import { Tasks as TasksService } from '../tasks';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-archive',
   standalone: true,
-  imports: [CommonModule],
+  imports: [
+    CommonModule,
+    MatIconModule,
+    FormsModule,
+    MatCardModule,
+    MatCheckboxModule,
+    MatButtonModule,
+  ],
   templateUrl: './archive.html',
   styleUrl: './archive.css',
 })
@@ -22,6 +34,15 @@ export class Archive implements OnInit {
       },
       error: (err: any) => {
         alert(err);
+      },
+    });
+  }
+
+  public handleChange(task: Task): void {
+    this.tasksService.put(task).subscribe({
+      error: (err: any) => {
+        alert(err);
+        this.ngOnInit();
       },
     });
   }

@@ -1,22 +1,38 @@
 <h2>Archiwum</h2>
 
 @if (tasks.length > 0) {
-  <ul class="archive-list">
+  <ul class="task-list">
     @for (task of tasks; track task.id ?? $index) {
-      <li class="archive-item">
-        <div class="archive-main">
-          <span class="task-title">{{ task.title }}</span>
-          @if (task.deadline) {
-            <span class="task-deadline">{{ task.deadline }}</span>
-          }
-        </div>
+      <li class="task-item">
+        <mat-card [class.completed]="task.completed">
+          <mat-card-header>
+            @if (task.deadline) {
+              <mat-card-subtitle>{{ task.deadline | date: 'yyyy-MM-dd' }}</mat-card-subtitle>
+            }
+            <mat-card-title>{{ task.title }}</mat-card-title>
+          </mat-card-header>
 
-        <button type="button" class="delete-btn" (click)="delete(task)">
-          Delete
-        </button>
+          <mat-card-actions align="end">
+            <mat-checkbox
+              [(ngModel)]="task.completed"
+              (change)="handleChange(task)"
+            >
+              Done
+            </mat-checkbox>
+
+            <button
+              type="button"
+              mat-icon-button
+              (click)="delete(task)"
+              [attr.aria-label]="'Usuń zadanie ' + task.title"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </mat-card-actions>
+        </mat-card>
       </li>
     }
   </ul>
 } @else {
-  <p class="empty-state">Archiwum jest puste.</p>
+  <p class="empty-state">Brak zarchiwizowanych zadań.</p>
 }
